@@ -7,7 +7,7 @@ class Cliente:
         self._contas = []
 
     def realizar_transacao(self, conta, transacao):
-        transacao.registrar(conta)
+        return transacao.registrar(conta)
 
     def adicionar_conta(self, conta):
         self._contas.append(conta)
@@ -97,8 +97,7 @@ class Deposito(Transacao):
     def registrar(self, conta):
         sucesso = conta.depositar(self._valor)
         if sucesso:
-            conta.historico.adicionar_transacao(
-            # conta.historico.adicionar_transacao(f"Depósito de {self._valor}")
+            conta.historico.adicionar_transacao(self)
         return sucesso
 
 
@@ -109,5 +108,5 @@ class Saque(Transacao):
     def registrar(self, conta):
         sucesso = conta.sacar(self._valor)
         if sucesso:
-            conta.historico.adicionar_transacao(f"Saque de {self._valor}")
+            conta.historico.adicionar_transacao(self)
         return sucesso
