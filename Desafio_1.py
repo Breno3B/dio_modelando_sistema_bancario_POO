@@ -93,6 +93,10 @@ class Historico:
     def __init__(self):
         self._transacoes = []
 
+    @property
+    def transacoes(self):
+        return self._transacoes
+
     def adicionar_transacao(self, transacao):
         self._transacoes.append(transacao)
 
@@ -180,3 +184,9 @@ for saque in saques:
     resultado = cliente.realizar_transacao(conta, saque)
     print("Saque realizado:", resultado)
     print("Saldo:", conta.saldo)
+
+print("\nTransações realizadas:")
+
+print("Depósitos:", len([t for t in conta.historico.transacoes if isinstance(t, Deposito)]))
+
+print("Saques:", len([t for t in conta.historico.transacoes if isinstance(t, Saque)]))
