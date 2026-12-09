@@ -75,6 +75,22 @@ class ContaCorrente(Conta):
         self._limite_saques = limite_saques
         self._saques_realizados = 0
 
+    def sacar(self, valor):
+        if valor > self._limite:
+            return False
+
+        if self._saques_realizados >= self._limite_saques:
+            return False
+
+        if not super().sacar(valor):
+            return False
+
+        self._saques_realizados += 1
+        return True
+        
+    def depositar(self, valor):
+        pass
+
 
 class Historico:
     def __init__(self):
