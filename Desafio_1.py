@@ -87,9 +87,6 @@ class ContaCorrente(Conta):
 
         self._saques_realizados += 1
         return True
-        
-    # def depositar(self, valor):
-    #     pass
 
 
 class Historico:
@@ -140,9 +137,9 @@ cliente = PessoaFisica(
     endereco="Belo Horizonte - MG"
 )
 
-print(cliente)
-print(type(cliente))
-print(isinstance(cliente, Cliente))
+# print(cliente)
+# print(type(cliente))
+# print(isinstance(cliente, Cliente))
 
 # ==========================================
 
@@ -150,20 +147,41 @@ conta = ContaCorrente.nova_conta(cliente, numero=1)
 
 cliente.adicionar_conta(conta)
 
-print("Número:", conta.numero)
-print("Agência:", conta.agencia)
-print("Saldo:", conta.saldo)
-print("Cliente associado:", conta.cliente is cliente)
-print("É uma conta:", isinstance(conta, Conta))
-print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
+# print("Número:", conta.numero)
+# print("Agência:", conta.agencia)
+# print("Saldo:", conta.saldo)
+# print("Cliente associado:", conta.cliente is cliente)
+# print("É uma conta:", isinstance(conta, Conta))
+# print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
+
+# ==========================================
+depositos = [
+    Deposito(1000),
+    Deposito(-100),
+    Deposito(0)
+    ]
+# deposito = Deposito(1000)
+
+for deposito in depositos:
+    resultado = cliente.realizar_transacao(conta, deposito)
+    print("Depósito realizado:", resultado)
+    print("Saldo:", conta.saldo)
 
 # ==========================================
 
-deposito = Deposito(1000)
+saques = [
+    Saque(600),
+    Saque(0),
+    Saque(-50),
+    Saque(500),
+    Saque(200),
+    Saque(400),
+    Saque(100),
+    Saque(50)
+]
 
-resultado = cliente.realizar_transacao(conta, deposito)
+for saque in saques:
+    resultado = cliente.realizar_transacao(conta, saque)
+    print("Saque realizado:", resultado)
+    print("Saldo:", conta.saldo)
 
-print("Depósito realizado:", resultado)
-print("Saldo:", conta.saldo)
-
-# ==========================================
