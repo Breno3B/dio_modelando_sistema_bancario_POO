@@ -134,7 +134,7 @@ cliente = PessoaFisica(
     nome="João Silva",
     data_nascimento="15/05/1990",
     cpf="12345678900",
-    endereco="Belo Horizonte - MG"
+    endereco="Belo Horizonte - MG",
 )
 
 # print(cliente)
@@ -155,11 +155,7 @@ cliente.adicionar_conta(conta)
 # print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
 
 # ==========================================
-depositos = [
-    Deposito(1000),
-    Deposito(-100),
-    Deposito(0)
-    ]
+depositos = [Deposito(1000), Deposito(-100), Deposito(0)]
 # deposito = Deposito(1000)
 
 for deposito in depositos:
@@ -184,4 +180,3 @@ for saque in saques:
     resultado = cliente.realizar_transacao(conta, saque)
     print("Saque realizado:", resultado)
     print("Saldo:", conta.saldo)
-
