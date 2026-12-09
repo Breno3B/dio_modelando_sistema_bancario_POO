@@ -88,8 +88,8 @@ class ContaCorrente(Conta):
         self._saques_realizados += 1
         return True
         
-    def depositar(self, valor):
-        pass
+    # def depositar(self, valor):
+    #     pass
 
 
 class Historico:
@@ -126,3 +126,44 @@ class Saque(Transacao):
         if sucesso:
             conta.historico.adicionar_transacao(self)
         return sucesso
+
+
+# ==========================================
+# TESTES DO SISTEMA BANCÁRIO
+# ==========================================
+
+
+cliente = PessoaFisica(
+    nome="João Silva",
+    data_nascimento="15/05/1990",
+    cpf="12345678900",
+    endereco="Belo Horizonte - MG"
+)
+
+print(cliente)
+print(type(cliente))
+print(isinstance(cliente, Cliente))
+
+# ==========================================
+
+conta = ContaCorrente.nova_conta(cliente, numero=1)
+
+cliente.adicionar_conta(conta)
+
+print("Número:", conta.numero)
+print("Agência:", conta.agencia)
+print("Saldo:", conta.saldo)
+print("Cliente associado:", conta.cliente is cliente)
+print("É uma conta:", isinstance(conta, Conta))
+print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
+
+# ==========================================
+
+deposito = Deposito(1000)
+
+resultado = cliente.realizar_transacao(conta, deposito)
+
+print("Depósito realizado:", resultado)
+print("Saldo:", conta.saldo)
+
+# ==========================================
