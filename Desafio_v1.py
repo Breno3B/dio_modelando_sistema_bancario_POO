@@ -142,9 +142,9 @@ cliente = PessoaFisica(
     endereco="Belo Horizonte - MG",
 )
 
-# print(cliente)
-# print(type(cliente))
-# print(isinstance(cliente, Cliente))
+print(cliente)
+print(type(cliente))
+print(isinstance(cliente, Cliente))
 
 # ==========================================
 
@@ -152,16 +152,15 @@ conta = ContaCorrente.nova_conta(cliente, numero=1)
 
 cliente.adicionar_conta(conta)
 
-# print("Número:", conta.numero)
-# print("Agência:", conta.agencia)
-# print("Saldo:", conta.saldo)
-# print("Cliente associado:", conta.cliente is cliente)
-# print("É uma conta:", isinstance(conta, Conta))
-# print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
+print("Número:", conta.numero)
+print("Agência:", conta.agencia)
+print("Saldo:", conta.saldo)
+print("Cliente associado:", conta.cliente is cliente)
+print("É uma conta:", isinstance(conta, Conta))
+print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
 
 # ==========================================
 depositos = [Deposito(1000), Deposito(-100), Deposito(0)]
-# deposito = Deposito(1000)
 
 for deposito in depositos:
     resultado = cliente.realizar_transacao(conta, deposito)
