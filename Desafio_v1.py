@@ -73,7 +73,7 @@ class ContaCorrente(Conta):
         super().__init__(numero, cliente)
         self._limite = limite
         self._limite_saques = limite_saques
-        self._saques_realizados = 0
+        self._saques_realizados = len([t for t in self.historico.transacoes if isinstance(t, Saque)])
 
     def sacar(self, valor):
         if valor > self._limite:
