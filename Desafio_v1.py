@@ -110,23 +110,23 @@ class Transacao(ABC):
         return self._valor
 
     @abstractmethod
-    def executar(self, conta):
+    def _executar(self, conta):
         pass
 
     def registrar(self, conta):
-        if self.executar(conta):
+        if self._executar(conta):
             conta.historico.adicionar_transacao(self)
             return True
         return False
 
 
 class Deposito(Transacao):
-    def executar(self, conta):
+    def _executar(self, conta):
         return conta.depositar(self._valor)
 
 
 class Saque(Transacao):
-    def executar(self, conta):
+    def _executar(self, conta):
         return conta.sacar(self._valor)
 
 
@@ -142,9 +142,9 @@ cliente = PessoaFisica(
     endereco="Belo Horizonte - MG",
 )
 
-print(cliente)
-print(type(cliente))
-print(isinstance(cliente, Cliente))
+# print(cliente)
+# print(type(cliente))
+# print(isinstance(cliente, Cliente))
 
 # ==========================================
 
@@ -158,6 +158,7 @@ print("Saldo:", conta.saldo)
 print("Cliente associado:", conta.cliente is cliente)
 print("É uma conta:", isinstance(conta, Conta))
 print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
+print("\n")
 
 # ==========================================
 depositos = [Deposito(1000), Deposito(-100), Deposito(0)]
