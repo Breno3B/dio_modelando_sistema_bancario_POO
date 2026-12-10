@@ -95,7 +95,7 @@ class Historico:
 
     @property
     def transacoes(self):
-        return self._transacoes
+        return tuple(self._transacoes)
 
     def adicionar_transacao(self, transacao):
         self._transacoes.append(transacao)
@@ -190,3 +190,13 @@ print("\nTransações realizadas:")
 print("Depósitos:", len([t for t in conta.historico.transacoes if isinstance(t, Deposito)]))
 
 print("Saques:", len([t for t in conta.historico.transacoes if isinstance(t, Saque)]))
+
+
+# -------------------------------------------------------
+
+# print("Antes:", len(conta.historico.transacoes))
+
+# conta.historico.transacoes.clear()
+
+# print("Depois:", len(conta.historico.transacoes))
+# print("Saldo:", conta.saldo)
