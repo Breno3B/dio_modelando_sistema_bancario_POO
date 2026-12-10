@@ -102,31 +102,32 @@ class Historico:
 
 
 class Transacao(ABC):
+    def __init__(self, valor):
+        self._valor = valor
+
+    @property
+    def valor(self):
+        return self._valor
+
     @abstractmethod
-    def registrar(self, conta):
+    def executar(self, conta):
         pass
+
+    def registrar(self, conta):
+        if self.executar(conta):
+            conta.historico.adicionar_transacao(self)
+            return True
+        return False
 
 
 class Deposito(Transacao):
-    def __init__(self, valor):
-        self._valor = valor
-
-    def registrar(self, conta):
-        sucesso = conta.depositar(self._valor)
-        if sucesso:
-            conta.historico.adicionar_transacao(self)
-        return sucesso
+    def executar(self, conta):
+        return conta.depositar(self._valor)
 
 
 class Saque(Transacao):
-    def __init__(self, valor):
-        self._valor = valor
-
-    def registrar(self, conta):
-        sucesso = conta.sacar(self._valor)
-        if sucesso:
-            conta.historico.adicionar_transacao(self)
-        return sucesso
+    def executar(self, conta):
+        return conta.sacar(self._valor)
 
 
 # ==========================================
@@ -177,7 +178,7 @@ saques = [
     Saque(200),
     Saque(400),
     Saque(100),
-    Saque(50)
+    Saque(50),
 ]
 
 for saque in saques:
@@ -187,7 +188,10 @@ for saque in saques:
 
 print("\nTransações realizadas:")
 
-print("Depósitos:", len([t for t in conta.historico.transacoes if isinstance(t, Deposito)]))
+print(
+    "Depósitos:",
+    len([t for t in conta.historico.transacoes if isinstance(t, Deposito)]),
+)
 
 print("Saques:", len([t for t in conta.historico.transacoes if isinstance(t, Saque)]))
 
