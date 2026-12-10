@@ -194,13 +194,3 @@ print(
 )
 
 print("Saques:", len([t for t in conta.historico.transacoes if isinstance(t, Saque)]))
-
-
-# -------------------------------------------------------
-
-# print("Antes:", len(conta.historico.transacoes))
-
-# conta.historico.transacoes.clear()
-
-# print("Depois:", len(conta.historico.transacoes))
-# print("Saldo:", conta.saldo)
