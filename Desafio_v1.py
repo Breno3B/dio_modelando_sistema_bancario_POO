@@ -110,7 +110,7 @@ class Transacao(ABC):
         return self._valor
 
     @abstractmethod
-    def _executar(self, conta):
+    def _executar(self, conta) -> bool:
         pass
 
     def registrar(self, conta):
