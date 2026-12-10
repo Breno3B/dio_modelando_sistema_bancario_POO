@@ -113,7 +113,7 @@ class Transacao(ABC):
     def _executar(self, conta: Conta) -> bool:
         pass
 
-    def registrar(self, conta):
+    def registrar(self, conta: Conta) -> bool:
         if self._executar(conta):
             conta.historico.adicionar_transacao(self)
             return True
@@ -121,12 +121,12 @@ class Transacao(ABC):
 
 
 class Deposito(Transacao):
-    def _executar(self, conta):
+    def _executar(self, conta: Conta) -> bool:
         return conta.depositar(self._valor)
 
 
 class Saque(Transacao):
-    def _executar(self, conta):
+    def _executar(self, conta: Conta) -> bool:
         return conta.sacar(self._valor)
 
 
