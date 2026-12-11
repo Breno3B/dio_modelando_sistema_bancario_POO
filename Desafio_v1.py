@@ -81,7 +81,7 @@ class ContaCorrente(Conta):
         if self.historico.qtd_transacao(Saque) >= self._limite_saques:
             return False
         
-        return not super().sacar(valor)
+        return super().sacar(valor)
 
 
 class Historico:
