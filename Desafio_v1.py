@@ -73,20 +73,15 @@ class ContaCorrente(Conta):
         super().__init__(numero, cliente)
         self._limite = limite
         self._limite_saques = limite_saques
-        self._saques_realizados = len([t for t in self.historico.transacoes if isinstance(t, Saque)])
 
     def sacar(self, valor):
         if valor > self._limite:
             return False
 
-        if self._saques_realizados >= self._limite_saques:
+        if len([t for t in self._cliente._contas if isinstance(t, Saque)]) >= self._limite_saques:
             return False
 
-        if not super().sacar(valor):
-            return False
-
-        self._saques_realizados += 1
-        return True
+        return not super().sacar(valor)
 
 
 class Historico:
@@ -152,12 +147,13 @@ conta = ContaCorrente.nova_conta(cliente, numero=1)
 
 cliente.adicionar_conta(conta)
 
+print("\n")
 print("Número:", conta.numero)
 print("Agência:", conta.agencia)
 print("Saldo:", conta.saldo)
-print("Cliente associado:", conta.cliente is cliente)
-print("É uma conta:", isinstance(conta, Conta))
-print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
+# print("Cliente associado:", conta.cliente is cliente)
+# print("É uma conta:", isinstance(conta, Conta))
+# print("É uma conta-corrente:", isinstance(conta, ContaCorrente))
 print("\n")
 
 # ==========================================
