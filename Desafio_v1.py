@@ -53,14 +53,14 @@ class Conta:
     def historico(self):
         return self._historico
 
-    def sacar(self, valor):
+    def _sacar(self, valor):
         if valor <= self._saldo and valor > 0:
             self._saldo -= valor
             return True
 
         return False
 
-    def depositar(self, valor):
+    def _depositar(self, valor):
         if valor > 0:
             self._saldo += valor
             return True
@@ -74,14 +74,14 @@ class ContaCorrente(Conta):
         self._limite = limite
         self._limite_saques = limite_saques
 
-    def sacar(self, valor):
+    def _sacar(self, valor):
         if valor > self._limite:
             return False
 
         if self.historico.qtd_transacao(Saque) >= self._limite_saques:
             return False
         
-        return super().sacar(valor)
+        return super()._sacar(valor)
 
 
 class Historico:
@@ -97,6 +97,7 @@ class Historico:
 
     def qtd_transacao(self, tipo_transacao):
         return len([t for t in self._transacoes if isinstance(t, tipo_transacao)])
+
 
 class Transacao(ABC):
     def __init__(self, valor):
@@ -119,12 +120,12 @@ class Transacao(ABC):
 
 class Deposito(Transacao):
     def _executar(self, conta: Conta) -> bool:
-        return conta.depositar(self._valor)
+        return conta._depositar(self._valor)
 
 
 class Saque(Transacao):
     def _executar(self, conta: Conta) -> bool:
-        return conta.sacar(self._valor)
+        return conta._sacar(self._valor)
 
 
 # ==========================================
@@ -184,8 +185,15 @@ for saque in saques:
     print("Saque realizado:", resultado)
     print("Saldo:", conta.saldo)
 
-print("\nTransações realizadas:")
-
+print("\n")
+print("Transações realizadas:")
 print( "Depósitos:", conta.historico.qtd_transacao(Deposito))
-
 print("Saques:", conta.historico.qtd_transacao(Saque))
+print("\n")
+
+print("Histórico de transações realizadas:")
+for transacao in conta.historico.transacoes:
+    print(
+        f"Tipo: {type(transacao).__name__}, Valor: {transacao.valor}"
+    )
+
