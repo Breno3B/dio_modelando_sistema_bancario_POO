@@ -78,9 +78,9 @@ class ContaCorrente(Conta):
         if valor > self._limite:
             return False
 
-        if len([t for t in self._cliente._contas if isinstance(t, Saque)]) >= self._limite_saques:
+        if self._historico.qtd_saques() >= self._limite_saques:
             return False
-
+        
         return not super().sacar(valor)
 
 
@@ -94,6 +94,12 @@ class Historico:
 
     def adicionar_transacao(self, transacao):
         self._transacoes.append(transacao)
+
+    def qtd_saques(self):
+        return len([t for t in self._transacoes if isinstance(t, Saque)])
+
+    def qtd_depositos(self):
+        return len([t for t in self._transacoes if isinstance(t, Deposito)])
 
 
 class Transacao(ABC):
@@ -184,9 +190,6 @@ for saque in saques:
 
 print("\nTransações realizadas:")
 
-print(
-    "Depósitos:",
-    len([t for t in conta.historico.transacoes if isinstance(t, Deposito)]),
-)
+print( "Depósitos:", conta.historico.qtd_depositos())
 
-print("Saques:", len([t for t in conta.historico.transacoes if isinstance(t, Saque)]))
+print("Saques:", conta.historico.qtd_saques())
